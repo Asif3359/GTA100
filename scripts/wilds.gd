@@ -214,18 +214,21 @@ static func _make_terrain(parent: Node3D) -> void:
 			var i10 := i00 + 1
 			var i01 := i00 + count
 			var i11 := i01 + 1
+			# Counter-clockwise when seen from above: Godot treats these as the
+			# front faces, so the ground is lit from the sky instead of reading
+			# as a backface with an upside-down normal.
 			indices.append(i00)
-			indices.append(i01)
-			indices.append(i10)
 			indices.append(i10)
 			indices.append(i01)
+			indices.append(i10)
 			indices.append(i11)
+			indices.append(i01)
 			faces.append(verts[i00])
-			faces.append(verts[i01])
-			faces.append(verts[i10])
 			faces.append(verts[i10])
 			faces.append(verts[i01])
+			faces.append(verts[i10])
 			faces.append(verts[i11])
+			faces.append(verts[i01])
 
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
